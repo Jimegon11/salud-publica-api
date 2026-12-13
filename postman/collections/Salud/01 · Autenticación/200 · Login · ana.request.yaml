@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "ana@example.test",
+      "password": "DemoSalud!2026"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Usuario y token", () => {
+          pm.expect(d.user.role).to.eql("paciente");
+          pm.expect(d.token).to.match(/^[a-f0-9]{64}$/);
+          v.set("anaToken", d.token);
+          v.set("anaId", String(d.user.id));
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}/alergias"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{medicoToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "allergies": [
+        "Polen",
+        "Látex"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(d.allergies).to.eql(["Polen","Látex"]); });
+    language: text/javascript
+order: 3000

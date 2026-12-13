@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/paciente"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{medicoToken}}
+order: 6000

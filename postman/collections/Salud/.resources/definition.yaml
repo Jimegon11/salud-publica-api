@@ -1,0 +1,19 @@
+$kind: collection
+name: Salud pública · API Laravel
+description: Ejecuta la colección completa en orden sobre una instalación local con datos ficticios. Los inicios de sesión asignan los tokens y los identificadores automáticamente. Los casos con errores esperados también deben pasar.
+variables:
+  baseUrl: http://127.0.0.1:8123/api
+scripts:
+  - type: http:afterResponse
+    code: |-
+      const expected = Number(pm.info.requestName.slice(0, 3));
+      pm.test("HTTP " + expected, () => pm.response.to.have.status(expected));
+      pm.test("Contrato JSON sin sesiones", () => {
+          const json = pm.response.json();
+          pm.expect(json).to.have.keys("success","message","data");
+          pm.expect(json.message).to.be.a("string").and.not.empty;
+          pm.expect(json.success).to.eql(expected < 400);
+          pm.expect(pm.response.headers.has("Set-Cookie")).to.eql(false);
+          if (expected < 400) pm.expect(pm.response.text()).not.to.include('"password":');
+      });
+    language: text/javascript

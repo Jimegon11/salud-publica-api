@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/registro"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Paciente Demo",
+      "email": "{{$guid}}@example.test",
+      "password": "PruebaLocal!2026",
+      "role": "medico"
+    }
+order: 2000

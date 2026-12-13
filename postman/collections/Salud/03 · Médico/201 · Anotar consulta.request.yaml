@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}/historial"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{medicoToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "date": "2025-03-20",
+      "diagnosis": "Consulta simulada",
+      "treatment": "Plan de prueba"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(String(d.doctor.id)).to.eql(v.get("medicoId")); v.set("recordId", String(d.id)); });
+    language: text/javascript
+order: 2000

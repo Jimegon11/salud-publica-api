@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}/alergias"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "allergies": []
+    }
+order: 5000

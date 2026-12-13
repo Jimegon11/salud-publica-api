@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}/historial"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+order: 4000

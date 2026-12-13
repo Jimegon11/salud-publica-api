@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/paciente"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "height_cm": 166
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(d.height_cm).to.eql(166); });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,204 @@
+Running your collection...
+postman
+
+Salud pública · API Laravel
+
+Folder 01 · Autenticación
+Sub-folder 201 · Registrar paciente
+
+  POST http://127.0.0.1:8123/api/registro [201 Created, 577 B, 1643 ms]
+  Pass  HTTP 201
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 422 · Impedir alta como médico
+
+  POST http://127.0.0.1:8123/api/registro [422 Unprocessable Content, 392 B, 568 ms]
+  Pass  HTTP 422
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 401 · Clave incorrecta
+
+  POST http://127.0.0.1:8123/api/login [401 Unauthorized, 360 B, 916 ms]
+  Pass  HTTP 401
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 200 · Login · ana
+
+  POST http://127.0.0.1:8123/api/login [200 OK, 680 B, 895 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Usuario y token
+
+Sub-folder 200 · Login · leo
+
+  POST http://127.0.0.1:8123/api/login [200 OK, 665 B, 992 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Usuario y token
+
+Sub-folder 200 · Login · medico
+
+  POST http://127.0.0.1:8123/api/login [200 OK, 657 B, 845 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Usuario y token
+
+Folder 02 · Paciente
+Sub-folder 200 · Mi ficha e historial
+
+  GET http://127.0.0.1:8123/api/paciente [200 OK, 1 KB, 89 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 200 · Actualizar peso
+
+  PATCH http://127.0.0.1:8123/api/paciente [200 OK, 507 B, 84 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 200 · Actualizar altura
+
+  PATCH http://127.0.0.1:8123/api/paciente [200 OK, 507 B, 84 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 422 · Rechazar peso negativo
+
+  PATCH http://127.0.0.1:8123/api/paciente [422 Unprocessable Content, 367 B, 93 ms]
+  Pass  HTTP 422
+  Pass  Contrato JSON sin sesiones
+
+Folder 03 · Médico
+Sub-folder 200 · Ficha completa de Ana
+
+  GET http://127.0.0.1:8123/api/pacientes/2 [200 OK, 1 KB, 111 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 201 · Anotar consulta
+
+  POST http://127.0.0.1:8123/api/pacientes/2/historial [201 Created, 525 B, 112 ms]
+  Pass  HTTP 201
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 200 · Sustituir alergias
+
+  PATCH http://127.0.0.1:8123/api/pacientes/2/alergias [200 OK, 508 B, 204 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 200 · Comprobar cambios como Ana
+
+  GET http://127.0.0.1:8123/api/paciente [200 OK, 1.24 KB, 88 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Sub-folder 200 · Comprobar aislamiento de Leo
+
+  GET http://127.0.0.1:8123/api/paciente [200 OK, 769 B, 85 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+  Pass  Datos devueltos
+
+Folder 04 · Acceso y errores
+Sub-folder 401 · Sin token
+
+  GET http://127.0.0.1:8123/api/paciente [401 Unauthorized, 310 B, 64 ms]
+  Pass  HTTP 401
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 401 · Token inválido
+
+  GET http://127.0.0.1:8123/api/paciente [401 Unauthorized, 310 B, 78 ms]
+  Pass  HTTP 401
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 403 · Paciente sin acceso a fichas ajenas
+
+  GET http://127.0.0.1:8123/api/pacientes/2 [403 Forbidden, 300 B, 82 ms]
+  Pass  HTTP 403
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 403 · Paciente sin permiso de escritura
+
+  POST http://127.0.0.1:8123/api/pacientes/2/historial [403 Forbidden, 300 B, 89 ms]
+  Pass  HTTP 403
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 403 · Paciente sin permiso para alergias
+
+  PATCH http://127.0.0.1:8123/api/pacientes/2/alergias [403 Forbidden, 300 B, 75 ms]
+  Pass  HTTP 403
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 403 · Médico fuera del área de paciente
+
+  GET http://127.0.0.1:8123/api/paciente [403 Forbidden, 300 B, 71 ms]
+  Pass  HTTP 403
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 404 · Ficha inexistente
+
+  GET http://127.0.0.1:8123/api/pacientes/999999999 [404 Not Found, 292 B, 69 ms]
+  Pass  HTTP 404
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 405 · Método incorrecto
+
+  PUT http://127.0.0.1:8123/api/paciente [405 Method Not Allowed, 329 B, 73 ms]
+  Pass  HTTP 405
+  Pass  Contrato JSON sin sesiones
+
+Folder 05 · Cierre de sesión
+Sub-folder 200 · Cerrar sesión · leo
+
+  POST http://127.0.0.1:8123/api/logout [200 OK, 277 B, 109 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 200 · Cerrar sesión · medico
+
+  POST http://127.0.0.1:8123/api/logout [200 OK, 277 B, 78 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 200 · Cerrar sesión · ana
+
+  POST http://127.0.0.1:8123/api/logout [200 OK, 277 B, 87 ms]
+  Pass  HTTP 200
+  Pass  Contrato JSON sin sesiones
+
+Sub-folder 401 · Token revocado
+
+  GET http://127.0.0.1:8123/api/paciente [401 Unauthorized, 310 B, 69 ms]
+  Pass  HTTP 401
+  Pass  Contrato JSON sin sesiones
+
+--------------------------------------------------------------------------
+|                         |              executed |               failed |
+--------------------------+-----------------------+-----------------------
+|              iterations |                     1 |                    0 |
+--------------------------+-----------------------+-----------------------
+|                requests |                    27 |                    0 |
+--------------------------+-----------------------+-----------------------
+|            test-scripts |                    39 |                    0 |
+--------------------------+-----------------------+-----------------------
+|      prerequest-scripts |                     0 |                    0 |
+--------------------------+-----------------------+-----------------------
+|              assertions |                    66 |                    0 |
+--------------------------------------------------------------------------
+| total run duration: 10.5 s                                             |
+--------------------------------------------------------------------------
+| total data received: 6.82 KB (approx)                                  |
+--------------------------------------------------------------------------
+| average response time: 287 ms [min: 64 ms, max: 1643 ms, s.d.: 400 ms] |
+--------------------------------------------------------------------------
+

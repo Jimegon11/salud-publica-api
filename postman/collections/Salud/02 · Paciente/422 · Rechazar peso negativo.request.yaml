@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/paciente"
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "weight_kg": -1
+    }
+order: 4000

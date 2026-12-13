@@ -1,0 +1,819 @@
+{
+  "info": {
+    "name": "Salud pública · API Laravel",
+    "description": "Ejecuta la colección completa en orden sobre una instalación local con datos ficticios. Los inicios de sesión asignan los tokens y los identificadores automáticamente. Los casos con errores esperados también deben pasar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8123/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Autenticación",
+      "item": [
+        {
+          "name": "201 · Registrar paciente",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/registro",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Paciente Demo\",\n  \"email\": \"{{$guid}}@example.test\",\n  \"password\": \"PruebaLocal!2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.role).to.eql(\"paciente\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 · Impedir alta como médico",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/registro",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Paciente Demo\",\n  \"email\": \"{{$guid}}@example.test\",\n  \"password\": \"PruebaLocal!2026\",\n  \"role\": \"medico\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "401 · Clave incorrecta",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/login",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.test\",\n  \"password\": \"incorrecta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 · Login · ana",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/login",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@example.test\",\n  \"password\": \"DemoSalud!2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Usuario y token\", () => {",
+                  "    pm.expect(d.user.role).to.eql(\"paciente\");",
+                  "    pm.expect(d.token).to.match(/^[a-f0-9]{64}$/);",
+                  "    v.set(\"anaToken\", d.token);",
+                  "    v.set(\"anaId\", String(d.user.id));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Login · leo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/login",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"leo@example.test\",\n  \"password\": \"DemoSalud!2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Usuario y token\", () => {",
+                  "    pm.expect(d.user.role).to.eql(\"paciente\");",
+                  "    pm.expect(d.token).to.match(/^[a-f0-9]{64}$/);",
+                  "    v.set(\"leoToken\", d.token);",
+                  "    v.set(\"leoId\", String(d.user.id));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Login · medico",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/login",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"medico@example.test\",\n  \"password\": \"DemoSalud!2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Usuario y token\", () => {",
+                  "    pm.expect(d.user.role).to.eql(\"medico\");",
+                  "    pm.expect(d.token).to.match(/^[a-f0-9]{64}$/);",
+                  "    v.set(\"medicoToken\", d.token);",
+                  "    v.set(\"medicoId\", String(d.user.id));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · Paciente",
+      "item": [
+        {
+          "name": "200 · Mi ficha e historial",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.records[0].patient_id).to.eql(d.id); pm.expect(d.email).to.eql(\"ana@example.test\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Actualizar peso",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weight_kg\": 61.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.weight_kg).to.eql(61.5); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Actualizar altura",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"height_cm\": 166\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.height_cm).to.eql(166); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 · Rechazar peso negativo",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weight_kg\": -1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Médico",
+      "item": [
+        {
+          "name": "200 · Ficha completa de Ana",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.weight_kg).to.eql(61.5); pm.expect(d.height_cm).to.eql(166); pm.expect(d.records).not.to.be.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "201 · Anotar consulta",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}/historial",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2025-03-20\",\n  \"diagnosis\": \"Consulta simulada\",\n  \"treatment\": \"Plan de prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(String(d.doctor.id)).to.eql(v.get(\"medicoId\")); v.set(\"recordId\", String(d.id)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Sustituir alergias",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}/alergias",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allergies\": [\n    \"Polen\",\n    \"Látex\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.allergies).to.eql([\"Polen\",\"Látex\"]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Comprobar cambios como Ana",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.records.some(r => String(r.id) === v.get(\"recordId\"))).to.be.true; pm.expect(d.allergies).to.include(\"Látex\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 · Comprobar aislamiento de Leo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{leoToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(), d = j.data, v = pm.collectionVariables;",
+                  "pm.test(\"Datos devueltos\", () => { pm.expect(d.email).to.eql(\"leo@example.test\"); pm.expect(d.records.every(r => r.patient_id === d.id && String(r.id) !== v.get(\"recordId\"))).to.be.true; });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · Acceso y errores",
+      "item": [
+        {
+          "name": "401 · Sin token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "401 · Token inválido",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer 0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ]
+          }
+        },
+        {
+          "name": "403 · Paciente sin acceso a fichas ajenas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{leoToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "403 · Paciente sin permiso de escritura",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}/historial",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "403 · Paciente sin permiso para alergias",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/pacientes/{{anaId}}/alergias",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allergies\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "403 · Médico fuera del área de paciente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "404 · Ficha inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pacientes/999999999",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "405 · Método incorrecto",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Cierre de sesión",
+      "item": [
+        {
+          "name": "200 · Cerrar sesión · leo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{leoToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "200 · Cerrar sesión · medico",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{medicoToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "200 · Cerrar sesión · ana",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "401 · Token revocado",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/paciente",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{anaToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const expected = Number(pm.info.requestName.slice(0, 3));",
+          "pm.test(\"HTTP \" + expected, () => pm.response.to.have.status(expected));",
+          "pm.test(\"Contrato JSON sin sesiones\", () => {",
+          "    const json = pm.response.json();",
+          "    pm.expect(json).to.have.keys(\"success\",\"message\",\"data\");",
+          "    pm.expect(json.message).to.be.a(\"string\").and.not.empty;",
+          "    pm.expect(json.success).to.eql(expected < 400);",
+          "    pm.expect(pm.response.headers.has(\"Set-Cookie\")).to.eql(false);",
+          "    if (expected < 400) pm.expect(pm.response.text()).not.to.include('\"password\":');",
+          "});"
+        ]
+      }
+    }
+  ]
+}

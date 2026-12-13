@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Salud pública · API Laravel" tests="27" time="9.071">
+  <testsuite name="01 · Autenticación / 201 · Registrar paciente" id="4c26c5e8-63b5-4cc4-8f98-33f19f83c240" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="3.185">
+    <testcase name="HTTP 201" time="3.185" classname="01Autenticacion201RegistrarPaciente"/>
+    <testcase name="Contrato JSON sin sesiones" time="3.185" classname="01Autenticacion201RegistrarPaciente"/>
+    <testcase name="Datos devueltos" time="3.185" classname="01Autenticacion201RegistrarPaciente"/>
+  </testsuite>
+  <testsuite name="01 · Autenticación / 422 · Impedir alta como médico" id="4488407d-b9b4-4b0f-ab0c-214ac2dc4f47" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.232">
+    <testcase name="HTTP 422" time="0.232" classname="01Autenticacion422ImpedirAltaComoMedico"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.232" classname="01Autenticacion422ImpedirAltaComoMedico"/>
+  </testsuite>
+  <testsuite name="01 · Autenticación / 401 · Clave incorrecta" id="4efc4869-4500-4ef1-822c-cc748ca5a15e" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.823">
+    <testcase name="HTTP 401" time="0.823" classname="01Autenticacion401ClaveIncorrecta"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.823" classname="01Autenticacion401ClaveIncorrecta"/>
+  </testsuite>
+  <testsuite name="01 · Autenticación / 200 · Login · ana" id="cee0395d-e808-4b04-a919-25b678619c37" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.846">
+    <testcase name="HTTP 200" time="0.846" classname="01Autenticacion200LoginAna"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.846" classname="01Autenticacion200LoginAna"/>
+    <testcase name="Usuario y token" time="0.846" classname="01Autenticacion200LoginAna"/>
+  </testsuite>
+  <testsuite name="01 · Autenticación / 200 · Login · leo" id="6317eccb-866a-4848-9bb3-39fe6689c5b0" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.839">
+    <testcase name="HTTP 200" time="0.839" classname="01Autenticacion200LoginLeo"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.839" classname="01Autenticacion200LoginLeo"/>
+    <testcase name="Usuario y token" time="0.839" classname="01Autenticacion200LoginLeo"/>
+  </testsuite>
+  <testsuite name="01 · Autenticación / 200 · Login · medico" id="0b831cb0-da84-4cbd-8995-0013e7d98137" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.964">
+    <testcase name="HTTP 200" time="0.964" classname="01Autenticacion200LoginMedico"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.964" classname="01Autenticacion200LoginMedico"/>
+    <testcase name="Usuario y token" time="0.964" classname="01Autenticacion200LoginMedico"/>
+  </testsuite>
+  <testsuite name="02 · Paciente / 200 · Mi ficha e historial" id="9a210e01-1bfa-4a2c-9552-ef20f2177da9" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.125">
+    <testcase name="HTTP 200" time="0.125" classname="02Paciente200MiFichaEHistorial"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.125" classname="02Paciente200MiFichaEHistorial"/>
+    <testcase name="Datos devueltos" time="0.125" classname="02Paciente200MiFichaEHistorial"/>
+  </testsuite>
+  <testsuite name="02 · Paciente / 200 · Actualizar peso" id="921fa489-f178-40f7-91fc-63739831a3ad" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.114">
+    <testcase name="HTTP 200" time="0.114" classname="02Paciente200ActualizarPeso"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.114" classname="02Paciente200ActualizarPeso"/>
+    <testcase name="Datos devueltos" time="0.114" classname="02Paciente200ActualizarPeso"/>
+  </testsuite>
+  <testsuite name="02 · Paciente / 200 · Actualizar altura" id="31600452-f0ce-445e-925b-f4e923cf6fc0" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.125">
+    <testcase name="HTTP 200" time="0.125" classname="02Paciente200ActualizarAltura"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.125" classname="02Paciente200ActualizarAltura"/>
+    <testcase name="Datos devueltos" time="0.125" classname="02Paciente200ActualizarAltura"/>
+  </testsuite>
+  <testsuite name="02 · Paciente / 422 · Rechazar peso negativo" id="15c23acb-ce71-4fd2-83e1-b76bd36a5787" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.100">
+    <testcase name="HTTP 422" time="0.100" classname="02Paciente422RechazarPesoNegativo"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.100" classname="02Paciente422RechazarPesoNegativo"/>
+  </testsuite>
+  <testsuite name="03 · Médico / 200 · Ficha completa de Ana" id="841cbeb4-c810-472c-8518-b9aa1052442a" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.119">
+    <testcase name="HTTP 200" time="0.119" classname="03Medico200FichaCompletaDeAna"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.119" classname="03Medico200FichaCompletaDeAna"/>
+    <testcase name="Datos devueltos" time="0.119" classname="03Medico200FichaCompletaDeAna"/>
+  </testsuite>
+  <testsuite name="03 · Médico / 201 · Anotar consulta" id="d4340496-78c7-45a3-91c1-2bcee5163d0e" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.109">
+    <testcase name="HTTP 201" time="0.109" classname="03Medico201AnotarConsulta"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.109" classname="03Medico201AnotarConsulta"/>
+    <testcase name="Datos devueltos" time="0.109" classname="03Medico201AnotarConsulta"/>
+  </testsuite>
+  <testsuite name="03 · Médico / 200 · Sustituir alergias" id="d5d2dc09-6f35-486a-a7e5-a5375ab0cab2" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.361">
+    <testcase name="HTTP 200" time="0.361" classname="03Medico200SustituirAlergias"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.361" classname="03Medico200SustituirAlergias"/>
+    <testcase name="Datos devueltos" time="0.361" classname="03Medico200SustituirAlergias"/>
+  </testsuite>
+  <testsuite name="03 · Médico / 200 · Comprobar cambios como Ana" id="c3097126-ba18-4d1b-96bf-109ad29522da" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.079">
+    <testcase name="HTTP 200" time="0.079" classname="03Medico200ComprobarCambiosComoAna"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.079" classname="03Medico200ComprobarCambiosComoAna"/>
+    <testcase name="Datos devueltos" time="0.079" classname="03Medico200ComprobarCambiosComoAna"/>
+  </testsuite>
+  <testsuite name="03 · Médico / 200 · Comprobar aislamiento de Leo" id="c77f11f0-2bd1-488f-81b7-7cc367c99016" timestamp="2026-12-13T22:13:09.977Z" tests="3" failures="0" errors="0" time="0.086">
+    <testcase name="HTTP 200" time="0.086" classname="03Medico200ComprobarAislamientoDeLeo"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.086" classname="03Medico200ComprobarAislamientoDeLeo"/>
+    <testcase name="Datos devueltos" time="0.086" classname="03Medico200ComprobarAislamientoDeLeo"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 401 · Sin token" id="617c93f4-ce79-4281-bbdf-906a82b5ad26" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.072">
+    <testcase name="HTTP 401" time="0.072" classname="04AccesoYErrores401SinToken"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.072" classname="04AccesoYErrores401SinToken"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 401 · Token inválido" id="0cebd0d5-3d80-4e17-b91c-eb63e1c2b11a" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.078">
+    <testcase name="HTTP 401" time="0.078" classname="04AccesoYErrores401TokenInvalido"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.078" classname="04AccesoYErrores401TokenInvalido"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 403 · Paciente sin acceso a fichas ajenas" id="284a2e97-8463-4ac2-a6f6-d5d1bf0ce5e0" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.079">
+    <testcase name="HTTP 403" time="0.079" classname="04AccesoYErrores403PacienteSinAccesoAFichasAjenas"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.079" classname="04AccesoYErrores403PacienteSinAccesoAFichasAjenas"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 403 · Paciente sin permiso de escritura" id="3f96bb0e-7434-446d-be27-41623771214a" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.097">
+    <testcase name="HTTP 403" time="0.097" classname="04AccesoYErrores403PacienteSinPermisoDeEscritura"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.097" classname="04AccesoYErrores403PacienteSinPermisoDeEscritura"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 403 · Paciente sin permiso para alergias" id="207f7520-ffd8-4c6f-98d8-a07327104e60" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.083">
+    <testcase name="HTTP 403" time="0.083" classname="04AccesoYErrores403PacienteSinPermisoParaAlergias"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.083" classname="04AccesoYErrores403PacienteSinPermisoParaAlergias"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 403 · Médico fuera del área de paciente" id="9f413ec8-f15a-4cf5-860b-c39aba03af91" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.072">
+    <testcase name="HTTP 403" time="0.072" classname="04AccesoYErrores403MedicoFueraDelAreaDePaciente"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.072" classname="04AccesoYErrores403MedicoFueraDelAreaDePaciente"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 404 · Ficha inexistente" id="0e6e08e4-fa3f-436c-80d2-7805891a578e" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.079">
+    <testcase name="HTTP 404" time="0.079" classname="04AccesoYErrores404FichaInexistente"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.079" classname="04AccesoYErrores404FichaInexistente"/>
+  </testsuite>
+  <testsuite name="04 · Acceso y errores / 405 · Método incorrecto" id="0637815c-1911-48e0-984e-5f9c0a0b6cee" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.066">
+    <testcase name="HTTP 405" time="0.066" classname="04AccesoYErrores405MetodoIncorrecto"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.066" classname="04AccesoYErrores405MetodoIncorrecto"/>
+  </testsuite>
+  <testsuite name="05 · Cierre de sesión / 200 · Cerrar sesión · leo" id="639fe1b0-c580-4ba1-b59e-3ec85e88c5e4" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.088">
+    <testcase name="HTTP 200" time="0.088" classname="05CierreDeSesion200CerrarSesionLeo"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.088" classname="05CierreDeSesion200CerrarSesionLeo"/>
+  </testsuite>
+  <testsuite name="05 · Cierre de sesión / 200 · Cerrar sesión · medico" id="4c2f9c1b-214a-4ccd-a217-29631ce09fa4" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.092">
+    <testcase name="HTTP 200" time="0.092" classname="05CierreDeSesion200CerrarSesionMedico"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.092" classname="05CierreDeSesion200CerrarSesionMedico"/>
+  </testsuite>
+  <testsuite name="05 · Cierre de sesión / 200 · Cerrar sesión · ana" id="b7343db5-492d-462e-94cb-c7f0cc1d4563" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.087">
+    <testcase name="HTTP 200" time="0.087" classname="05CierreDeSesion200CerrarSesionAna"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.087" classname="05CierreDeSesion200CerrarSesionAna"/>
+  </testsuite>
+  <testsuite name="05 · Cierre de sesión / 401 · Token revocado" id="3a89ecd1-8c02-40a9-befb-8a5697297514" timestamp="2026-12-13T22:13:09.977Z" tests="2" failures="0" errors="0" time="0.071">
+    <testcase name="HTTP 401" time="0.071" classname="05CierreDeSesion401TokenRevocado"/>
+    <testcase name="Contrato JSON sin sesiones" time="0.071" classname="05CierreDeSesion401TokenRevocado"/>
+  </testsuite>
+</testsuites>

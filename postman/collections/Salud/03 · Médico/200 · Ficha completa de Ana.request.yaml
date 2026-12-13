@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{medicoToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(d.weight_kg).to.eql(61.5); pm.expect(d.height_cm).to.eql(166); pm.expect(d.records).not.to.be.empty; });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/pacientes/{{anaId}}"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{leoToken}}
+order: 3000

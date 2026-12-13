@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/paciente"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(d.records.some(r => String(r.id) === v.get("recordId"))).to.be.true; pm.expect(d.allergies).to.include("Látex"); });
+    language: text/javascript
+order: 4000

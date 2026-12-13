@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/paciente"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{anaToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json(), d = j.data, v = pm.collectionVariables;
+      pm.test("Datos devueltos", () => { pm.expect(d.records[0].patient_id).to.eql(d.id); pm.expect(d.email).to.eql("ana@example.test"); });
+    language: text/javascript
+order: 1000
